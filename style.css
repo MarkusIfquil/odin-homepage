@@ -19,9 +19,13 @@
     font-style: none;
     text-decoration: none;
     line-height: 1.6em;
+    box-sizing: border-box;
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     background-color: var(--ctp-latte-base);
     color: var(--ctp-latte-text);
 }
@@ -71,7 +75,7 @@ h1 {
 header,
 main,
 footer {
-    padding: 3rem 15rem;
+    padding: 3rem 8rem;
 }
 
 .shadow,
@@ -105,8 +109,12 @@ header .links {
 }
 
 header .image {
+    width: clamp(5vw, 50ch, 35vw);
+    display: flex;
+    align-items: center;
+}
+header .image-container {
     position: relative;
-    width: 50ch;
 }
 
 header .name {
@@ -130,11 +138,15 @@ main .cards {
 
 main article {
     max-width: 50ch;
-    transition: transform 0.5s;
+    filter: saturate(20%);
+    transition:
+        transform 0.3s,
+        filter 0.3s;
 }
 
 main article:hover {
     transform: scale(102%);
+    filter: saturate(100%);
 }
 
 main article img {
@@ -159,10 +171,11 @@ main .card-text .links {
 }
 
 footer {
+    width: 100vw;
     padding-top: 2em;
     padding-bottom: 1em;
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
     background-color: var(--ctp-latte-blue);
     color: var(--ctp-latte-base);
@@ -181,9 +194,86 @@ footer .text-icon {
 }
 
 footer img {
-    height: 20em;
+    /* width: clamp(10vw, 40ch, 80vw); */
 }
 
 footer .links {
     margin-block: 2em;
+}
+
+footer h1 {
+    font-size: 200%;
+}
+
+@media (max-width: 1504px) {
+    header {
+        padding-inline: 5em;
+        margin-top: 1em;
+        display: block;
+    }
+    header .name {
+        font-size: 200%;
+    }
+    header .image {
+        float: left;
+        margin-right: 1em;
+    }
+    header section {
+        margin-top: 4em;
+        margin-left: 8em;
+        display: block;
+        max-width: 70ch;
+    }
+    header .links {
+        display: flex;
+        justify-content: right;
+        gap: 1em;
+    }
+    main .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-inline: 2em;
+    }
+    header section {
+        margin: 0;
+    }
+    header .image {
+        margin: 0;
+        margin-bottom: 1em;
+        width: clamp(5vw, 50ch, 80vw);
+        float: none;
+    }
+    main {
+        padding-inline: 2em;
+    }
+    main .cards {
+        grid-template-columns: 1fr;
+    }
+    main article {
+        max-width: none;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: center;
+    }
+    footer > div {
+        width: 20ch;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    footer .contact {
+        display: flex;
+        flex-direction: column;
+        font-size: 80%;
+    }
 }
